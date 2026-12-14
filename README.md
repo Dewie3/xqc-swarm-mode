@@ -8,12 +8,26 @@ It's a little add-on for Codex or Claude Code. You say what you want to make. Yo
 
 ## Try it in a fresh folder
 
-1. Open [Codex](https://developers.openai.com/codex/) or [Claude Code](https://code.claude.com/docs/en/overview) in a new, empty project folder. You can call it `coin-game`.
-2. [Download the ZIP](https://github.com/Dewie3/xqc-swarm-mode/archive/refs/heads/main.zip) and unzip it. Inside it, open `skills` and copy the **whole `swarm-mode` folder** into the matching spot in your project. Create the folders if they're missing:
-   - **Codex:** `.agents/skills/swarm-mode/`
-   - **Claude Code:** `.claude/skills/swarm-mode/`
-   - Folders starting with a dot may be hidden in your file browser.
-3. Start a new chat in that project. In Codex, select **`$swarm-mode`**. In Claude Code, start your message with **`/swarm-mode`**. Then give it this:
+Open a terminal in your project folder. Just messing around? Make an empty folder called `coin-game` and start there.
+
+**Got Node.js?** Paste the line for the app you use:
+
+```sh
+# Codex
+npx skills add Dewie3/xqc-swarm-mode --skill swarm-mode --agent codex --copy --yes
+# Claude Code
+npx skills add Dewie3/xqc-swarm-mode --skill swarm-mode --agent claude-code --copy --yes
+```
+
+**No npm?** This one-liner needs Git and Bash (Git Bash on Windows). It runs the [install script](install.sh) from a temporary copy of the repo and won't replace an existing install. Swap the last `codex` for `claude-code` if that's your app.
+
+```bash
+(d=$(mktemp -d) && trap 'rm -rf -- "$d"' EXIT && git clone -q --depth 1 https://github.com/Dewie3/xqc-swarm-mode.git "$d" && bash "$d/install.sh" codex)
+```
+
+**No terminal?** [Download the ZIP](https://github.com/Dewie3/xqc-swarm-mode/archive/refs/heads/main.zip), unzip it, and copy the whole `skills/swarm-mode` folder into your project’s `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Create those folders if they're missing. Folders starting with a dot may be hidden.
+
+Start a new chat in the project in [Codex](https://developers.openai.com/codex/) or [Claude Code](https://code.claude.com/docs/en/overview). Select **`$swarm-mode`** in Codex or start your message with **`/swarm-mode`** in Claude Code. Then try:
 
 > Create Mode. Make a tiny game I can open in my browser. I want to click a coin and see my score go up. Keep it local and show me how to play.
 
@@ -37,4 +51,4 @@ The skill doesn't change your AI plan, permissions, or usage limits. Start in a 
 
 [Where the phrases came from](SOURCES.md) · [Source notes](SOURCE-AUDIT.md) · [Engineering credits](ENGINEERING-PROVENANCE.md) · [Checks](CHECKS.md) · [What we verified](VALIDATION.md)
 
-Unofficial fan project. Not affiliated with or endorsed by xQc or the tool makers. Original fan art riffing on the [goblin posture meme](https://www.reddit.com/r/xqcow/comments/15nswj7/nahhh_what_is_this_posture_lmao/). Create Mode is our shorthand, not an xQc quote.
+Fan art riffing on the [goblin posture meme](https://www.reddit.com/r/xqcow/comments/15nswj7/nahhh_what_is_this_posture_lmao/). Create Mode is our shorthand, not an xQc quote.
