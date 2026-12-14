@@ -1,0 +1,6 @@
+# What was checked
+
+- The packaged skill passed the Skill Creator format validator. The archive was checked for missing files, broken relative links, and accidental private or draft content.
+- The source glossary and audit are byte-for-byte unchanged from the previous source-audited draft. The 23 pinned upstream skill and license file references resolved at their listed revisions. No upstream skill, installer, or script was installed or run.
+- Walked through the instructions against clear and ambiguous prompts, separate worker and tool-instance limits, a Zerg request without a complete limit, shared writes, pause before dispatch, and proof after completion. The human docs describe one model standard, not a simplified mode. The walkthrough found wording gaps around a lowered cap, unknown host capacity, and shared heavy resources; the shipped wording states those boundaries explicitly.
+- [Behavior scenarios](CHECKS.md) are for a real client test. **No live Codex or Claude behavior is certified.** An isolated read-only Codex CLI probe stopped before app-server initialization with a read-only filesystem error, so no model response, worker execution, Roblox playtest, or performance result was observed.
